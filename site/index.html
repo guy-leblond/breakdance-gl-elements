@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Prototype d’un site d’actualité politique avec candidatures, analyses et sources.">
+    <title>CivicScope — Actualité politique</title>
+    <link rel="stylesheet" href="./assets/styles.css">
+    <script src="./assets/app.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#contenu">Aller au contenu</a>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand" href="#" aria-label="CivicScope, accueil">
+          <span class="brand-mark" aria-hidden="true">CS</span>
+          <span>CivicScope</span>
+        </a>
+        <nav aria-label="Navigation principale">
+          <ul class="nav-list">
+            <li><a href="#a-la-une">À la une</a></li>
+            <li><a href="#candidats">Candidats</a></li>
+            <li><a href="#analyses">Analyses</a></li>
+            <li><a href="#sources">Sources</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main id="contenu">
+      <section class="hero">
+        <div class="container hero-grid">
+          <div>
+            <p class="eyebrow">Prototype éditorial · Données de démonstration</p>
+            <h1>2027 : qui choisir&nbsp;?</h1>
+            <p class="hero-lead">Suivez les candidatures, comprenez les enjeux et consultez des analyses accompagnées de sources vérifiables.</p>
+            <div class="hero-actions">
+              <a class="button button-primary" href="#candidats">Voir les candidats</a>
+              <a class="button button-secondary" href="#analyses">Comparer les analyses</a>
+            </div>
+          </div>
+          <aside class="hero-card" aria-label="Repères de lecture">
+            <p class="card-kicker">Repères</p>
+            <ul class="check-list">
+              <li><strong>Sources</strong><span>Privilégier les publications officielles.</span></li>
+              <li><strong>Données</strong><span>Distinguer annonces et liste officielle.</span></li>
+              <li><strong>Analyses</strong><span>Comparer les arguments et les sources.</span></li>
+            </ul>
+          </aside>
+        </div>
+      </section>
+
+      <section id="a-la-une" class="section">
+        <div class="container">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">Actualités</p>
+              <h2>À la une</h2>
+            </div>
+            <p>Trois dossiers pour comprendre le débat public.</p>
+          </div>
+          <div class="card-grid">
+            <article class="news-card">
+              <p class="card-kicker">Candidatures</p>
+              <h3>Suivre les annonces sans confondre les sources</h3>
+              <p>Une candidature médiatisée ne constitue pas toujours une liste officielle. Vérifiez les publications du Conseil constitutionnel.</p>
+              <a href="https://www.conseil-constitutionnel.fr/" target="_blank" rel="noopener noreferrer">Consulter le Conseil constitutionnel <span aria-hidden="true">↗</span></a>
+            </article>
+            <article class="news-card">
+              <p class="card-kicker">Finances publiques</p>
+              <h3>Comprendre la dette, le déficit et les intérêts</h3>
+              <p>Trois notions à distinguer pour lire les programmes et les rapports budgétaires sans raccourci.</p>
+              <a href="https://www.senat.fr/" target="_blank" rel="noopener noreferrer">Consulter les travaux du Sénat <span aria-hidden="true">↗</span></a>
+            </article>
+            <article class="news-card">
+              <p class="card-kicker">Programmes</p>
+              <h3>Comparer les propositions avec une grille commune</h3>
+              <p>Économie, Europe, services publics et transition écologique : une même grille pour plusieurs programmes.</p>
+              <a href="https://www.data.gouv.fr/" target="_blank" rel="noopener noreferrer">Explorer data.gouv.fr <span aria-hidden="true">↗</span></a>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="candidats" class="section section-alt">
+        <div class="container">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">Répertoire</p>
+              <h2>Candidats</h2>
+            </div>
+            <p>Tableau de démonstration. Vérifiez toujours le statut officiel.</p>
+          </div>
+          <div class="table-toolbar">
+            <label for="candidate-search">Rechercher un candidat ou un parti</label>
+            <input id="candidate-search" type="search" placeholder="Ex. : Camille, Horizon…" autocomplete="off">
+            <p id="candidate-count" class="muted" aria-live="polite"></p>
+          </div>
+          <div class="table-wrapper">
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">Nom</th>
+                  <th scope="col">Parti</th>
+                  <th scope="col">Statut de démonstration</th>
+                </tr>
+              </thead>
+              <tbody id="candidate-rows"></tbody>
+            </table>
+            <p id="empty-state" class="empty-state" hidden>Aucun résultat.</p>
+          </div>
+          <p class="source-note">Nom et partis fictifs pour ce prototype. Source officielle à consulter : <a href="https://www.conseil-constitutionnel.fr/" target="_blank" rel="noopener noreferrer">Conseil constitutionnel <span aria-hidden="true">↗</span></a>.</p>
+        </div>
+      </section>
+
+      <section id="analyses" class="section">
+        <div class="container">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">Comparaison</p>
+              <h2>Analyses croisées</h2>
+            </div>
+            <p>Deux synthèses originales pour comparer les angles d’approche.</p>
+          </div>
+          <blockquote class="question">« Pourquoi l’élection présidentielle est-elle importante ? »</blockquote>
+          <div class="analysis-grid">
+            <article class="analysis-card">
+              <p class="card-kicker">Synthèse A</p>
+              <h3>Un choix aux effets durables</h3>
+              <p>La présidentielle influence la direction économique, sociale et internationale du pays pour plusieurs années.</p>
+              <ul>
+                <li>Les arbitrages budgétaires engagent la durée.</li>
+                <li>La position internationale se construit dans la durée.</li>
+                <li>Les programmes doivent être lus avec leurs sources.</li>
+              </ul>
+            </article>
+            <article class="analysis-card">
+              <p class="card-kicker">Synthèse B</p>
+              <h3>Un choix à replacer dans les institutions</h3>
+              <p>Le résultat dépend aussi du Parlement, des collectivités, de l’Union européenne et des contraintes budgétaires.</p>
+              <ul>
+                <li>Les majorités parlementaires limitent la marge de manœuvre.</li>
+                <li>Les engagements européens structurent les politiques.</li>
+                <li>Les chiffres doivent être datés et sourcés.</li>
+              </ul>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section-alt">
+        <div class="container">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">Explication</p>
+              <h2>La dette en trois points</h2>
+            </div>
+            <p>Une lecture simple pour suivre les débats budgétaires.</p>
+          </div>
+          <ol class="steps-grid">
+            <li><span>01</span><h3>Déficit</h3><p>Écart annuel entre les dépenses et les recettes de l’État.</p></li>
+            <li><span>02</span><h3>Dette</h3><p>Accumulation des emprunts nécessaires pour financer les déficits.</p></li>
+            <li><span>03</span><h3>Intérêts</h3><p>Charge financière liée au remboursement et au refinancement de la dette.</p></li>
+          </ol>
+        </div>
+      </section>
+
+      <section id="sources" class="section">
+        <div class="container sources-layout">
+          <div>
+            <p class="eyebrow">Transparence</p>
+            <h2>Sources et méthode</h2>
+            <p>Ce prototype ne reproduit pas le contenu de Cicadae. Les textes sont originaux et les données de candidats sont fictives.</p>
+          </div>
+          <ul class="source-list">
+            <li><a href="https://www.conseil-constitutionnel.fr/" target="_blank" rel="noopener noreferrer">Conseil constitutionnel <span aria-hidden="true">↗</span></a><span>Listes et publications officielles.</span></li>
+            <li><a href="https://www.data.gouv.fr/" target="_blank" rel="noopener noreferrer">data.gouv.fr <span aria-hidden="true">↗</span></a><span>Jeux de données publics.</span></li>
+            <li><a href="https://www.senat.fr/" target="_blank" rel="noopener noreferrer">Sénat <span aria-hidden="true">↗</span></a><span>Rapports et finances publiques.</span></li>
+            <li><a href="https://www.insee.fr/" target="_blank" rel="noopener noreferrer">INSEE <span aria-hidden="true">↗</span></a><span>Statistiques et analyses économiques.</span></li>
+          </ul>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <p>CivicScope — prototype statique.</p>
+        <p>Contenu de démonstration, non mis à jour en temps réel.</p>
+      </div>
+    </footer>
+  </body>
+</html>
